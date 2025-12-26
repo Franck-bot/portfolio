@@ -1,0 +1,317 @@
+/* VA-10 — keep VA-09 above-video, fix below-video like VA-04 */
+:root{
+  --font-main: 'Inter', sans-serif;
+  --bg:#0b0c10;
+  --text:#e9eef7;
+  --muted:#9aa4b2;
+  --line:rgba(255,255,255,.14);
+  --panel: rgba(255,255,255,.03);
+  }
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  /*font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial; */
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-main);
+  overflow-x: hidden;
+  
+}
+
+a{color:inherit}
+
+.container{max-width:1100px;margin:0 auto;padding:0 24px}
+
+/* HEADER */
+.topbar{
+  position:sticky; top:0; z-index:10;
+  background: rgba(11,12,16,.86);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  max-width:1100px;
+  margin:0 auto;
+  padding:16px 24px;
+  display:flex;
+  justify-content:flex-end;
+}
+
+.brand {
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #e0e0e0;
+  font-weight: 500;
+  margin-right: auto; /* pousse le menu à droite */
+ margin-top: auto;
+}
+
+
+
+.nav a{
+  margin-left: 20px;
+  text-decoration: none;
+
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+
+  color: rgba(233,238,247,.55);
+
+  transition: color .25s ease, opacity .25s ease;
+}
+.nav a:hover{
+  color: rgba(233,238,247,.9);
+}
+
+/* INTRO */
+.intro{padding:80px 0 40px}
+.portfolio-anim{display:flex;justify-content:center;margin-bottom:32px;perspective:800px}
+.portfolio-anim p{
+  font-size:72px;margin:0 12px;opacity:0;text-transform:uppercase;
+  animation:port 1.6s forwards;
+}
+.portfolio-anim p:nth-child(1){animation-delay:0s}
+.portfolio-anim p:nth-child(2){animation-delay:.1s}
+.portfolio-anim p:nth-child(3){animation-delay:.2s}
+.portfolio-anim p:nth-child(4){animation-delay:.3s}
+.portfolio-anim p:nth-child(5){animation-delay:.4s}
+.portfolio-anim p:nth-child(6){animation-delay:.5s}
+.portfolio-anim p:nth-child(7){animation-delay:.6s}
+.portfolio-anim p:nth-child(8){animation-delay:.7s}
+.portfolio-anim p:nth-child(9){animation-delay:.8s}
+@keyframes port{from{transform:rotateY(90deg) translateY(25%);opacity:0}to{transform:none;opacity:1}}
+
+.intro-content{opacity:0;transform:translateY(20px)}
+.intro-content.show{animation:fadeUp .8s ease forwards}
+.intro-content h1{
+  margin:0 0 14px;
+  font-size: clamp(18px, 3vw, 30px);
+  font-weight: 900;
+  letter-spacing:.4px;
+  text-transform:uppercase;
+}
+.intro-content p{margin:0 0 10px;color: rgba(233,238,247,.82);line-height:1.4;font-weight:100}
+.intro-content .exp{margin-top:8px;color:rgba(233,238,247,.70)}
+@keyframes fadeUp{to{opacity:1;transform:none}}
+
+.kicker__line{
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  padding:16px 0;
+  opacity:0;
+}
+.kicker__line.show{animation:fadeUp .8s ease forwards}
+.kicker__line .container{
+  color: rgba(233,238,247,.72);
+  font-weight:800;
+  letter-spacing:.7px;
+  text-transform:uppercase;
+  font-size:13px;
+}
+
+/* VIDEO FULL WIDTH */
+.video-wrapper {
+  position: relative;
+  padding-bottom: 56.25%; /* 16:9 */
+  height: 0;
+  overflow: hidden;
+  border-radius: 12px; /* Optionnel : arrondi joli */
+}
+
+.video-wrapper iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+
+/* PANEL GRID (LIKE VA-04) */
+.panel-wrap{padding: 0 0 60px}
+.panel-grid{
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 0;
+  display:grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top:1px solid var(--line);
+  border-left:1px solid var(--line);
+}
+.panel{
+  min-height: 250px;
+  padding: 26px 26px 22px;
+  border-right:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  background: rgba(255,255,255,.02);
+}
+.panel-title{
+  margin:0 0 10px;
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing:.8px;
+  text-transform:uppercase;
+}
+.panel-title.centered{text-align:center}
+.panel-sub{
+  margin:0 0 12px;
+  color: rgba(233,238,247,.82);
+  font-weight: 700;
+  font-size: 13px;
+}
+.panel-list{
+  list-style:none;
+  padding:0;
+  margin: 10px 0 0;
+  margin-bottom: 12px;
+  color: rgba(233,238,247,.82);
+  font-weight: 100;
+  font-size: 13px;
+  line-height:1.8;
+}
+.panel-sep{
+  height:1px;
+  background: var(--line);
+  margin: 18px 0 14px;
+  opacity:.8;
+}
+.panel-foot{
+  margin:0;
+  color: rgba(233,238,247,.75);
+  font-weight: 700;
+  font-size: 13px;
+  line-height:1.45;
+}
+
+.digitaliseur {
+  font-family: var(--font-main);
+  color: rgba(233,238,247,.82);
+  font-weight: 100;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+
+
+.play-btn{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 64px;
+  height: 34px;
+
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: rgba(0,0,0,.25);
+
+  color: rgba(233,238,247,.9);
+  font-weight: 900;
+  text-decoration: none; /* IMPORTANT */
+  cursor: pointer;
+}
+
+.play-btn:hover{
+  filter: brightness(1.08);
+}
+
+
+.panel-text p{
+  margin: 0 0 10px;
+  color: rgba(233,238,247,.82);
+  font-weight: 100;
+  line-height:1.55;
+  font-size: 14px;
+}
+
+.panel-span-2{
+  grid-column: span 2;
+  min-height: 260px;
+}
+
+/* Responsive */
+@media (max-width: 1100px){
+  .panel-grid{grid-template-columns: 1fr 1fr}
+  .panel-span-2{grid-column: span 2}
+}
+@media (max-width: 720px){
+  .topbar-inner{justify-content:center}
+  .nav a{margin-left:14px}
+  .portfolio-anim p{font-size:56px;margin:0 8px}
+  .panel-grid{grid-template-columns: 1fr}
+  .panel-span-2{grid-column: span 1}
+}
+
+@media (max-width: 480px){
+
+  .portfolio-anim{
+    flex-wrap: wrap; /* sécurité */
+  }
+
+  .portfolio-anim p{
+    font-size: 36px;      /* au lieu de 56/72 */
+    margin: 0 6px;       /* réduit largeur totale */
+  }
+}
+
+
+/* =========================
+   VA-11 PATCH v4 — align .panel-sep even when .panel-foot wraps (1–2 lines)
+   - Make each .panel a flex column
+   - Push separator+foot to the bottom
+   - Reserve a consistent 2-line area for .panel-foot so the separator aligns across columns
+   ========================= */
+
+.panel{
+  display:flex;
+  flex-direction:column;
+}
+
+/* Push separator (and footer) down */
+.panel-sep{
+  margin-top:auto;
+}
+
+/* Reserve space for up to 2 lines so sep stays aligned even if footer text wraps */
+.panel-foot{
+  /* keep existing styles from VA-10; only add sizing behavior */
+  min-height: calc(1.45em * 2); /* 2 lines based on line-height:1.45 */
+}
+
+/* Safety: ensure grid items stretch */
+.panel-grid{ align-items:stretch; }
+
+/* =========================
+   VA-12 — panel-grid animation
+   Fade + left → right (same logic as intro-content)
+   ========================= */
+
+.panel-grid{
+  opacity: 0;
+  transform: translateX(-40px); /* GAUCHE → DROITE */
+}
+
+.panel-grid.show{
+  animation: panelFadeLR .9s ease forwards;
+}
+
+article a {
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+
+article a:hover {
+color: rgba(233,238,247,.9);
+text-decoration: underline;
+}
+
+@keyframes panelFadeLR{
+  to{
+    opacity: 1;
+    transform: translateX(0);
+  }
+}

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Lecture audio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    body{
+      margin:0;
+      background:#0b0c10;
+      color:#e9eef7;
+      font-family: system-ui, -apple-system, sans-serif;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      height:100vh;
+    }
+
+    .player{
+      text-align:center;
+    }
+
+    audio{
+      width:280px;
+      margin-top:16px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="player">
+    <p>LES PORTES ET LE PIGEONNIER</p>
+    <audio controls>
+      <source src="assets/audio/les-portes.mp3" type="audio/mpeg">
+      Votre navigateur ne supporte pas l’audio HTML5.
+    </audio>
+  </div>
+
+</body>
+</html>
