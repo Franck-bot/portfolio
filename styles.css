@@ -315,3 +315,136 @@ text-decoration: underline;
     transform: translateX(0);
   }
 }
+
+/* ===== MENU RESPONSIVE ===== */
+
+/* Le bouton hamburger : caché par défaut */
+.menu-btn {
+  display: none;
+  font-size: 2rem;
+  font-weight: bold;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 5px 10px;
+}
+
+/* Menu normal (desktop) */
+.topbar .nav {
+  display: flex;
+  gap: 20px;
+}
+
+
+/* ===== RESPONSIVE NAVIGATION (MOBILE) ===== */
+@media (max-width: 720px){
+
+  /* Afficher le bouton burger */
+  .menu-btn {
+    display: block;
+  }
+
+  /* Cacher le menu horizontal */
+  .topbar .nav {
+    display: none;
+    position: absolute;
+    top: 70px; 
+    right: 20px;
+    background: rgba(255,255,255,0.95);
+    padding: 20px 0;
+    border-radius: 12px;
+    width: 180px;
+    text-align: center;
+    flex-direction: column;
+    gap: 18px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    z-index: 1001;
+  }
+
+  /* Quand actif → le menu s'affiche */
+  .topbar .nav.open {
+    display: flex;
+  }
+
+  /* Style du texte menu mobile */
+  .topbar .nav a {
+    color: #111;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+  }
+}
+
+
+
+/* ========== NAVIGATION RESPONSIVE ========== */
+
+/* Bouton hamburger */
+.menu-btn {
+  display: none;  /* caché en desktop */
+  width: 32px;
+  height: 26px;
+  position: relative;
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 1002;
+}
+
+.menu-btn span {
+  position: absolute;
+  width: 100%; height: 3px;
+  background: #fff;
+  left: 0;
+  border-radius: 3px;
+  transition: .35s;
+}
+.menu-btn span:nth-child(1){ top: 0; }
+.menu-btn span:nth-child(2){ top: 50%; transform: translateY(-50%); }
+.menu-btn span:nth-child(3){ bottom: 0; }
+
+/* Animation en X */
+.menu-btn.active span:nth-child(1){ transform: translateY(11px) rotate(45deg); }
+.menu-btn.active span:nth-child(2){ opacity: 0; }
+.menu-btn.active span:nth-child(3){ transform: translateY(-11px) rotate(-45deg); }
+
+/* Desktop */
+.topbar .nav {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+
+/* ----- VERSION MOBILE ----- */
+@media (max-width: 720px) {
+
+  .menu-btn { display: block; }
+
+  /* cacher le menu horizontal */
+  .topbar .nav {
+    display: none;
+    position: absolute;
+    right: 20px;
+    top: 68px;
+    background: #fff;
+    width: 200px;
+    padding: 22px 0;
+    border-radius: 12px;
+    flex-direction: column;
+    gap: 18px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    z-index: 1001;
+  }
+
+  /* menu ouvert */
+  .topbar .nav.open { display: flex; }
+
+  /* texte liens mobile */
+  .topbar .nav a {
+    color: #111;
+    font-size: 13px;
+    letter-spacing: 1.6px;
+    font-weight: 600;
+  }
+}
